@@ -5,6 +5,7 @@ summary: "I don't like Stata, I've said as much out loud in meetings more than o
 date: 2026-09-04
 topic: "Data Science"
 ---
+import comparison from './ss.jpeg';
 
 Let's get this out of the way immediately: I don't like Stata. I have said this out loud, in actual meetings, more than once (sorry to anyone who was there). If you ask me what I would pick for a green field project, panel data, survey weights, whatever, my answer is R, every single time. And yet, here I am, several years into my career, and Stata keeps showing up. In my resume, in shared do-files from partner organizations, in "quick, can you just check this regression" Slack messages. So today, instead of pretending it doesn't exist, I decided to sit down and actually write out why it refuses to leave my professional life, pros, cons, and everything in between.
 
@@ -61,6 +62,12 @@ Try to scrape a website, hit an API, or train anything resembling a machine lear
 Stata has user written packages too, hosted mostly through SSC, and some of them are genuinely excellent. But it is nowhere close to the size or speed of CRAN or PyPI, where entire subfields spin up new tools every week. Ask around on [Statalist](https://www.statalist.org/forums/forum/general-stata-discussion/general/1653729-stata-vs-r) and you will find plenty of long time users admitting that finding a well documented, well maintained Stata package for a niche task is harder than it should be, mostly because there are simply fewer people building them.
 
 I have no hard data to back this up, this is purely a pattern I keep noticing, but my honest impression is that younger developers doing genuinely new methodological work reach for R or Python first, and Stata gets it later, either folded into a future base release or ported over as an SSC package by someone else entirely. Take that with a grain of salt, it is a vibe, not a citation.
+
+Most of us now ask AI instead of digging through Statalist or Stack Overflow, but that convenience isn't equal across languages, a [2026 study published in Health Economics Review](https://link.springer.com/article/10.1186/s13561-025-00714-8) found ChatGPT was noticeably more error-prone writing Stata code than Python or R for the same causal inference tasks. The likely reason isn't Stata's syntax, it's training data, there's just far less Stata code out in the open for a model to learn from. So the old disadvantage didn't go away, it just moved into the chat window.
+
+<Figure src={comparison} alt="What the image shows" caption="Source: Winberg, D., Tsai, E., Tang, T. et al. Can AI write your code? A case study of chatgpt’s statistical coding capabilities for quantitative research. Health Econ Rev 16, 17 (2026)."/>
+
+Worth flagging though, that comparison was run on ChatGPT-4.0 Pro, which already feels like a snapshot from a different era. Newer models are a different beast entirely, look at what Fable 5 or Opus 5 can do compared to that generation, and coding agents like Claude Code hold far more context about an actual codebase than a single chat prompt ever could. So I would not take that table as gospel for where things stand today. That said, and I have zero hard evidence for this, just a strong hunch built on actually writing code every day, my personal sense is still that AI performs more efficiently and more accurately in R and Python than in Stata, especially once you get past "does this run" and start asking for genuinely optimal, maintainable, and reusable code. Getting a working regress command out of an AI is one thing, getting a well structured, reusable Stata do-file out of one is still a different story.
 
 #### Making charts still makes me want to scream
 
